@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSpend AI</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                💰 SmartSpend <span class="ai-badge">AI</span>
+            </div>
+            <h1>Smart Expense Tracker</h1>
+            <p class="tagline">AI-powered insights • Real-time tracking • Zero hassle</p>
+        </div>
+    </header>
+
+    <div class="main-container">
+        
+        <div class="card total-card">
+            <div class="card-header">
+                <span class="card-icon">📊</span>
+                <h2>Total Spending</h2>
+            </div>
+            <div class="total-amount" id="total-amount">₹0.00</div>
+            <p class="total-subtitle" id="total-subtitle">Last updated just now</p>
+            <div class="sparkline" id="sparkline"></div>
+        </div>
+
+        
+        <div class="card form-card">
+            <div class="card-header">
+                <span class="card-icon">➕</span>
+                <h2>Add New Expense</h2>
+            </div>
+            <form id="expense-form">
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="amount">Amount</label>
+                        <div class="input-wrapper">
+                            <span class="currency-symbol">₹</span>
+                            <input type="number" id="amount" step="0.01" min="0" placeholder="0.00" required>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="Food">🍔 Food &amp; Dining</option>
+                            <option value="Travel">✈️ Travel</option>
+                            <option value="Shopping">🛍️ Shopping</option>
+                            <option value="Bills">📄 Bills &amp; Utilities</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="add-button">
+                    <span class="btn-text">Add Expense</span>
+                    <span class="btn-icon">🚀</span>
+                </button>
+            </form>
+        </div>
+
+        
+        <div class="card insights-card">
+            <div class="card-header">
+                <span class="card-icon">🤖</span>
+                <h2>Smart AI Insights</h2>
+            </div>
+            <div id="insight-text" class="insight-content">
+                Add your first expense to unlock AI-powered spending insights.
+            </div>
+            <div id="insight-subtext" class="insight-sub"></div>
+        </div>
+
+        
+        <div class="card chart-card">
+            <div class="card-header">
+                <span class="card-icon">📈</span>
+                <h2>Category Breakdown</h2>
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="pieChart"></canvas>
+            </div>
+        </div>
+
+        
+        <div class="card list-card">
+            <div class="list-header">
+                <div>
+                    <span class="card-icon">📋</span>
+                    <h2>Recent Expenses</h2>
+                </div>
+                <button id="clear-all-btn" class="clear-btn">🗑️ Clear All</button>
+            </div>
+            <ul id="expenses-list" class="expenses-list">
+                <!-- Populated by JavaScript -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- Floating Export Button -->
+    <button id="export-pdf-btn" class="export-button">
+        📄 Export Report as PDF
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
